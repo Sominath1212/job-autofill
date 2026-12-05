@@ -1,216 +1,579 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Job Autofill Dashboard</title>
-  <link rel="stylesheet" href="../styles/variables.css">
-  <link rel="stylesheet" href="../styles/common.css">
-  <link rel="stylesheet" href="options.css">
-</head>
-<body>
-  <div class="dashboard-container">
-    <aside class="sidebar">
-      <div class="sidebar-header">
-        <h2>Job Autofill</h2>
-        <div class="completion-status">Profile: <strong id="completion-percentage">0%</strong></div>
-      </div>
-      <nav class="sidebar-nav">
-        <button class="nav-btn active" data-tab="overview">Overview</button>
-        <button class="nav-btn" data-tab="personal">Personal Information</button>
-        <button class="nav-btn" data-tab="address">Address</button>
-        <button class="nav-btn" data-tab="professional">Professional Information</button>
-        <button class="nav-btn" data-tab="education">Education</button>
-        <button class="nav-btn" data-tab="skills">Skills</button>
-        <button class="nav-btn" data-tab="additional">Additional Information</button>
-        <button class="nav-btn" data-tab="documents">Documents</button>
-        <button class="nav-btn" data-tab="settings">Settings</button>
-      </nav>
-    </aside>
-
-    <main class="main-content">
-      <div id="notification-area" class="notification hidden"></div>
-
-      <section id="tab-overview" class="tab-content active">
-        <h1>Overview</h1>
-        <p>Welcome to your Job Autofill Dashboard. Keep your profile updated to ensure accurate form filling.</p>
-        <div class="stats-grid">
-          <div class="stat-card"><h3>Profile Completion</h3><p id="overview-completion">0%</p></div>
-          <div class="stat-card"><h3>Skills Added</h3><p id="overview-skills">0</p></div>
-          <div class="stat-card"><h3>Education Records</h3><p id="overview-education">0</p></div>
-        </div>
-      </section>
-
-      <section id="tab-personal" class="tab-content">
-        <h1>Personal Information</h1>
-        <form id="form-personal" class="profile-form">
-          <div class="form-grid">
-            <div class="form-group"><label for="firstName">First Name *</label><input type="text" id="firstName" name="firstName" required></div>
-            <div class="form-group"><label for="middleName">Middle Name</label><input type="text" id="middleName" name="middleName"></div>
-            <div class="form-group"><label for="lastName">Last Name *</label><input type="text" id="lastName" name="lastName" required></div>
-            <div class="form-group"><label for="fullName">Full Name</label><input type="text" id="fullName" name="fullName"></div>
-            <div class="form-group"><label for="email">Email Address *</label><input type="email" id="email" name="email" required></div>
-            <div class="form-group"><label for="phone">Primary Phone *</label><input type="tel" id="phone" name="phone" required></div>
-            <div class="form-group"><label for="alternatePhone">Alternate Phone</label><input type="tel" id="alternatePhone" name="alternatePhone"></div>
-            <div class="form-group"><label for="dob">Date of Birth</label><input type="date" id="dob" name="dob"></div>
-            <div class="form-group"><label for="gender">Gender</label><select id="gender" name="gender"><option value="">Select...</option><option value="Male">Male</option><option value="Female">Female</option><option value="Non-binary">Non-binary</option><option value="Prefer not to say">Prefer not to say</option></select></div>
-            <div class="form-group"><label for="nationality">Nationality</label><input type="text" id="nationality" name="nationality"></div>
-            <div class="form-group"><label for="currentLocation">Current Location</label><input type="text" id="currentLocation" name="currentLocation"></div>
-            <div class="form-group"><label for="linkedin">LinkedIn URL</label><input type="url" id="linkedin" name="linkedin"></div>
-            <div class="form-group"><label for="github">GitHub URL</label><input type="url" id="github" name="github"></div>
-            <div class="form-group"><label for="portfolio">Portfolio Website</label><input type="url" id="portfolio" name="portfolio"></div>
-          </div>
-          <div class="form-actions">
-            <button type="button" class="btn btn-secondary reset-section-btn" data-section="personal">Reset</button>
-            <button type="submit" class="btn btn-primary">Save Personal Info</button>
-          </div>
-        </form>
-      </section>
-
-      <section id="tab-address" class="tab-content">
-        <h1>Address Information</h1>
-        <form id="form-address" class="profile-form">
-          <div class="form-grid">
-            <div class="form-group full-width"><label for="addressLine1">Address Line 1</label><input type="text" id="addressLine1" name="line1"></div>
-            <div class="form-group full-width"><label for="addressLine2">Address Line 2</label><input type="text" id="addressLine2" name="line2"></div>
-            <div class="form-group"><label for="city">City</label><input type="text" id="city" name="city"></div>
-            <div class="form-group"><label for="state">State / Province</label><input type="text" id="state" name="state"></div>
-            <div class="form-group"><label for="country">Country</label><input type="text" id="country" name="country"></div>
-            <div class="form-group"><label for="zip">ZIP / Postal Code</label><input type="text" id="zip" name="zip"></div>
-          </div>
-          <div class="form-actions">
-            <button type="button" class="btn btn-secondary reset-section-btn" data-section="address">Reset</button>
-            <button type="submit" class="btn btn-primary">Save Address</button>
-          </div>
-        </form>
-      </section>
-
-      <section id="tab-professional" class="tab-content">
-        <h1>Professional Information</h1>
-        <form id="form-professional" class="profile-form">
-          <div class="form-grid">
-            <div class="form-group"><label for="currentJobTitle">Current Job Title</label><input type="text" id="currentJobTitle" name="currentJobTitle"></div>
-            <div class="form-group"><label for="currentCompany">Current Company</label><input type="text" id="currentCompany" name="currentCompany"></div>
-            <div class="form-group"><label for="totalExperience">Total Years of Experience</label><input type="number" id="totalExperience" name="totalExperience" step="0.5"></div>
-            <div class="form-group"><label for="relevantExperience">Relevant Years of Experience</label><input type="number" id="relevantExperience" name="relevantExperience" step="0.5"></div>
-            <div class="form-group"><label for="employmentStatus">Employment Status</label><select id="employmentStatus" name="employmentStatus"><option value="">Select...</option><option value="Employed">Employed</option><option value="Unemployed">Unemployed</option><option value="Student">Student</option><option value="Freelance">Freelance</option></select></div>
-            <div class="form-group"><label for="employmentStartDate">Employment Start Date</label><input type="date" id="employmentStartDate" name="employmentStartDate"></div>
-            <div class="form-group"><label for="noticePeriod">Notice Period (Days)</label><input type="number" id="noticePeriod" name="noticePeriod"></div>
-            <div class="form-group"><label for="availabilityToJoin">Availability to Join</label><input type="text" id="availabilityToJoin" name="availabilityToJoin" placeholder="e.g., 2 weeks, Immediate"></div>
-            <div class="form-group"><label for="currentSalary">Current Salary</label><input type="text" id="currentSalary" name="currentSalary"></div>
-            <div class="form-group"><label for="expectedSalary">Expected Salary</label><input type="text" id="expectedSalary" name="expectedSalary"></div>
-            <div class="form-group"><label for="preferredEmploymentType">Preferred Employment Type</label><select id="preferredEmploymentType" name="preferredEmploymentType"><option value="">Select...</option><option value="Full-time">Full-time</option><option value="Part-time">Part-time</option><option value="Contract">Contract</option><option value="Internship">Internship</option></select></div>
-            <div class="form-group"><label for="preferredWorkLocation">Preferred Work Location</label><input type="text" id="preferredWorkLocation" name="preferredWorkLocation"></div>
-            <div class="form-group checkbox-group"><input type="checkbox" id="willingToRelocate" name="willingToRelocate"><label for="willingToRelocate">Willing to Relocate</label></div>
-            <div class="form-group checkbox-group"><input type="checkbox" id="willingToWorkRemotely" name="willingToWorkRemotely"><label for="willingToWorkRemotely">Willing to Work Remotely</label></div>
-          </div>
-          <div class="form-actions">
-            <button type="button" class="btn btn-secondary reset-section-btn" data-section="professional">Reset</button>
-            <button type="submit" class="btn btn-primary">Save Professional Info</button>
-          </div>
-        </form>
-      </section>
-
-      <section id="tab-education" class="tab-content">
-        <h1>Education Information</h1>
-        <div id="education-list"></div>
-        <button type="button" class="btn btn-secondary" id="add-education-btn">+ Add Education Record</button>
-        <div class="form-actions"><button type="button" class="btn btn-primary" id="save-education-btn">Save All Education</button></div>
-      </section>
-
-      <section id="tab-skills" class="tab-content">
-        <h1>Skills</h1>
-        <div class="form-group">
-          <label for="new-skill">Add a Skill</label>
-          <div class="skill-input-group">
-            <input type="text" id="new-skill" placeholder="e.g., JavaScript, React, C#">
-            <button type="button" class="btn btn-primary" id="add-skill-btn">Add</button>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Job Autofill Dashboard</title>
+    <link rel="stylesheet" href="../styles/variables.css" />
+    <link rel="stylesheet" href="../styles/common.css" />
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h2>Job Autofill</h2>
+          <div class="completion-status">
+            Profile: <strong id="completion-percentage">0%</strong>
           </div>
         </div>
-        <div id="skills-list" class="skills-container"></div>
-        <div class="form-actions"><button type="button" class="btn btn-primary" id="save-skills-btn">Save Skills</button></div>
-      </section>
+        <nav class="sidebar-nav">
+          <button class="nav-btn active" data-tab="overview">Overview</button>
+          <button class="nav-btn" data-tab="personal">
+            Personal Information
+          </button>
+          <button class="nav-btn" data-tab="address">Address</button>
+          <button class="nav-btn" data-tab="professional">
+            Professional Information
+          </button>
+          <button class="nav-btn" data-tab="education">Education</button>
+          <button class="nav-btn" data-tab="skills">Skills</button>
+          <button class="nav-btn" data-tab="additional">
+            Additional Information
+          </button>
+          <button class="nav-btn" data-tab="documents">Documents</button>
+          <button class="nav-btn" data-tab="settings">Settings</button>
+        </nav>
+      </aside>
 
-      <section id="tab-additional" class="tab-content">
-        <h1>Additional Information</h1>
-        <form id="form-additional" class="profile-form">
-          <div class="form-grid">
-            <div class="form-group full-width"><label for="summary">Professional Summary</label><textarea id="summary" name="summary" rows="4"></textarea></div>
-            <div class="form-group full-width"><label for="objective">Career Objective</label><textarea id="objective" name="objective" rows="3"></textarea></div>
-            <div class="form-group full-width"><label for="coverLetter">Cover Letter Template</label><textarea id="coverLetter" name="coverLetter" rows="6"></textarea></div>
-            <div class="form-group"><label for="workAuthorization">Work Authorization</label><input type="text" id="workAuthorization" name="workAuthorization" placeholder="e.g., Citizen, H1B"></div>
-            <div class="form-group"><label for="noticePeriodDetails">Notice Period Details</label><input type="text" id="noticePeriodDetails" name="noticePeriodDetails"></div>
-            <div class="form-group checkbox-group"><input type="checkbox" id="sponsorshipRequired" name="sponsorshipRequired"><label for="sponsorshipRequired">Require Sponsorship</label></div>
-            <div class="form-group checkbox-group"><input type="checkbox" id="willingToTravel" name="willingToTravel"><label for="willingToTravel">Willing to Travel</label></div>
-            <div class="form-group full-width"><label for="notes">Additional Application Notes</label><textarea id="notes" name="notes" rows="3"></textarea></div>
-          </div>
-          <div class="form-actions">
-            <button type="button" class="btn btn-secondary reset-section-btn" data-section="additional">Reset</button>
-            <button type="submit" class="btn btn-primary">Save Additional Info</button>
-          </div>
-        </form>
-      </section>
+      <main class="main-content">
+        <div id="notification-area" class="notification hidden"></div>
 
-      <section id="tab-documents" class="tab-content">
-        <h1>Documents</h1>
-        <p class="text-muted">Store your resumes and cover letters locally. Files never leave your browser.</p>
-        
-        <div class="document-upload-box">
-          <h3>Upload New Document</h3>
-          <form id="form-document-upload" class="profile-form">
+        <section id="tab-overview" class="tab-content active">
+          <h1>Overview</h1>
+          <p>
+            Welcome to your Job Autofill Dashboard. Keep your profile updated to
+            ensure accurate form filling.
+          </p>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <h3>Profile Completion</h3>
+              <p id="overview-completion">0%</p>
+            </div>
+            <div class="stat-card">
+              <h3>Skills Added</h3>
+              <p id="overview-skills">0</p>
+            </div>
+            <div class="stat-card">
+              <h3>Education Records</h3>
+              <p id="overview-education">0</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="tab-personal" class="tab-content">
+          <h1>Personal Information</h1>
+          <form id="form-personal" class="profile-form">
             <div class="form-grid">
               <div class="form-group">
-                <label for="doc-type">Document Type</label>
-                <select id="doc-type" name="type" required>
-                  <option value="resume">Resume / CV</option>
-                  <option value="cover_letter">Cover Letter</option>
-                  <option value="other">Other</option>
+                <label for="firstName">First Name *</label
+                ><input type="text" id="firstName" name="firstName" required />
+              </div>
+              <div class="form-group">
+                <label for="middleName">Middle Name</label
+                ><input type="text" id="middleName" name="middleName" />
+              </div>
+              <div class="form-group">
+                <label for="lastName">Last Name *</label
+                ><input type="text" id="lastName" name="lastName" required />
+              </div>
+              <div class="form-group">
+                <label for="fullName">Full Name</label
+                ><input type="text" id="fullName" name="fullName" />
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address *</label
+                ><input type="email" id="email" name="email" required />
+              </div>
+              <div class="form-group">
+                <label for="phone">Primary Phone *</label
+                ><input type="tel" id="phone" name="phone" required />
+              </div>
+              <div class="form-group">
+                <label for="alternatePhone">Alternate Phone</label
+                ><input type="tel" id="alternatePhone" name="alternatePhone" />
+              </div>
+              <div class="form-group">
+                <label for="dob">Date of Birth</label
+                ><input type="date" id="dob" name="dob" />
+              </div>
+              <div class="form-group">
+                <label for="gender">Gender</label
+                ><select id="gender" name="gender">
+                  <option value="">Select...</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Non-binary">Non-binary</option>
+                  <option value="Prefer not to say">Prefer not to say</option>
                 </select>
               </div>
               <div class="form-group">
-                <label for="doc-file">File (PDF or DOCX, Max 5MB)</label>
-                <input type="file" id="doc-file" name="file" accept=".pdf,.doc,.docx" required>
+                <label for="nationality">Nationality</label
+                ><input type="text" id="nationality" name="nationality" />
               </div>
-              <div class="form-group full-width">
-                <label for="doc-description">Description (Optional)</label>
-                <input type="text" id="doc-description" name="description" placeholder="e.g., Senior Frontend Role - 2023">
+              <div class="form-group">
+                <label for="currentLocation">Current Location</label
+                ><input
+                  type="text"
+                  id="currentLocation"
+                  name="currentLocation"
+                />
+              </div>
+              <div class="form-group">
+                <label for="linkedin">LinkedIn URL</label
+                ><input type="url" id="linkedin" name="linkedin" />
+              </div>
+              <div class="form-group">
+                <label for="github">GitHub URL</label
+                ><input type="url" id="github" name="github" />
+              </div>
+              <div class="form-group">
+                <label for="portfolio">Portfolio Website</label
+                ><input type="url" id="portfolio" name="portfolio" />
+              </div>
+              <div
+                class="form-group full-width"
+                style="
+                  border-top: 1px solid var(--border-color);
+                  padding-top: 16px;
+                  margin-top: 8px;
+                "
+              >
+                <label for="portalPassword"
+                  >Job Portal Password
+                  <span style="color: var(--text-muted); font-weight: normal"
+                    >(For creating accounts on sites like IQVIA/Workday)</span
+                  ></label
+                >
+                <input
+                  type="password"
+                  id="portalPassword"
+                  name="portalPassword"
+                  placeholder="Enter a dedicated password for job applications"
+                />
               </div>
             </div>
             <div class="form-actions">
-              <button type="submit" class="btn btn-primary">Upload Document</button>
+              <button
+                type="button"
+                class="btn btn-secondary reset-section-btn"
+                data-section="personal"
+              >
+                Reset
+              </button>
+              <button type="submit" class="btn btn-primary">
+                Save Personal Info
+              </button>
             </div>
           </form>
-        </div>
+        </section>
 
-        <h3 style="margin-top: 30px;">Stored Documents</h3>
-        <div id="documents-list" class="documents-container">
-          <p class="text-muted">No documents stored yet.</p>
-        </div>
-      </section>
+        <section id="tab-address" class="tab-content">
+          <h1>Address Information</h1>
+          <form id="form-address" class="profile-form">
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label for="addressLine1">Address Line 1</label
+                ><input type="text" id="addressLine1" name="line1" />
+              </div>
+              <div class="form-group full-width">
+                <label for="addressLine2">Address Line 2</label
+                ><input type="text" id="addressLine2" name="line2" />
+              </div>
+              <div class="form-group">
+                <label for="city">City</label
+                ><input type="text" id="city" name="city" />
+              </div>
+              <div class="form-group">
+                <label for="state">State / Province</label
+                ><input type="text" id="state" name="state" />
+              </div>
+              <div class="form-group">
+                <label for="country">Country</label
+                ><input type="text" id="country" name="country" />
+              </div>
+              <div class="form-group">
+                <label for="zip">ZIP / Postal Code</label
+                ><input type="text" id="zip" name="zip" />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button
+                type="button"
+                class="btn btn-secondary reset-section-btn"
+                data-section="address"
+              >
+                Reset
+              </button>
+              <button type="submit" class="btn btn-primary">
+                Save Address
+              </button>
+            </div>
+          </form>
+        </section>
 
-      <section id="tab-settings" class="tab-content">
-        <h1>Settings</h1>
-        <div class="settings-group">
-          <h3>Data Management</h3>
-          <p>Export your profile to a JSON file or import from an existing backup.</p>
+        <section id="tab-professional" class="tab-content">
+          <h1>Professional Information</h1>
+          <form id="form-professional" class="profile-form">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="currentJobTitle">Current Job Title</label
+                ><input
+                  type="text"
+                  id="currentJobTitle"
+                  name="currentJobTitle"
+                />
+              </div>
+              <div class="form-group">
+                <label for="currentCompany">Current Company</label
+                ><input type="text" id="currentCompany" name="currentCompany" />
+              </div>
+              <div class="form-group">
+                <label for="totalExperience">Total Years of Experience</label
+                ><input
+                  type="number"
+                  id="totalExperience"
+                  name="totalExperience"
+                  step="0.5"
+                />
+              </div>
+              <div class="form-group">
+                <label for="relevantExperience"
+                  >Relevant Years of Experience</label
+                ><input
+                  type="number"
+                  id="relevantExperience"
+                  name="relevantExperience"
+                  step="0.5"
+                />
+              </div>
+              <div class="form-group">
+                <label for="employmentStatus">Employment Status</label
+                ><select id="employmentStatus" name="employmentStatus">
+                  <option value="">Select...</option>
+                  <option value="Employed">Employed</option>
+                  <option value="Unemployed">Unemployed</option>
+                  <option value="Student">Student</option>
+                  <option value="Freelance">Freelance</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="employmentStartDate">Employment Start Date</label
+                ><input
+                  type="date"
+                  id="employmentStartDate"
+                  name="employmentStartDate"
+                />
+              </div>
+              <div class="form-group">
+                <label for="noticePeriod">Notice Period (Days)</label
+                ><input type="number" id="noticePeriod" name="noticePeriod" />
+              </div>
+              <div class="form-group">
+                <label for="availabilityToJoin">Availability to Join</label
+                ><input
+                  type="text"
+                  id="availabilityToJoin"
+                  name="availabilityToJoin"
+                  placeholder="e.g., 2 weeks, Immediate"
+                />
+              </div>
+              <div class="form-group">
+                <label for="currentSalary">Current Salary</label
+                ><input type="text" id="currentSalary" name="currentSalary" />
+              </div>
+              <div class="form-group">
+                <label for="expectedSalary">Expected Salary</label
+                ><input type="text" id="expectedSalary" name="expectedSalary" />
+              </div>
+              <div class="form-group">
+                <label for="preferredEmploymentType"
+                  >Preferred Employment Type</label
+                ><select
+                  id="preferredEmploymentType"
+                  name="preferredEmploymentType"
+                >
+                  <option value="">Select...</option>
+                  <option value="Full-time">Full-time</option>
+                  <option value="Part-time">Part-time</option>
+                  <option value="Contract">Contract</option>
+                  <option value="Internship">Internship</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="preferredWorkLocation"
+                  >Preferred Work Location</label
+                ><input
+                  type="text"
+                  id="preferredWorkLocation"
+                  name="preferredWorkLocation"
+                />
+              </div>
+              <div class="form-group checkbox-group">
+                <input
+                  type="checkbox"
+                  id="willingToRelocate"
+                  name="willingToRelocate"
+                /><label for="willingToRelocate">Willing to Relocate</label>
+              </div>
+              <div class="form-group checkbox-group">
+                <input
+                  type="checkbox"
+                  id="willingToWorkRemotely"
+                  name="willingToWorkRemotely"
+                /><label for="willingToWorkRemotely"
+                  >Willing to Work Remotely</label
+                >
+              </div>
+            </div>
+            <div class="form-actions">
+              <button
+                type="button"
+                class="btn btn-secondary reset-section-btn"
+                data-section="professional"
+              >
+                Reset
+              </button>
+              <button type="submit" class="btn btn-primary">
+                Save Professional Info
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section id="tab-education" class="tab-content">
+          <h1>Education Information</h1>
+          <div id="education-list"></div>
+          <button
+            type="button"
+            class="btn btn-secondary"
+            id="add-education-btn"
+          >
+            + Add Education Record
+          </button>
           <div class="form-actions">
-            <button type="button" class="btn btn-secondary" id="export-profile-btn">Export Profile (JSON)</button>
-            <label class="btn btn-secondary file-upload-label">Import Profile (JSON)<input type="file" id="import-profile-file" accept=".json" hidden></label>
+            <button
+              type="button"
+              class="btn btn-primary"
+              id="save-education-btn"
+            >
+              Save All Education
+            </button>
           </div>
-        </div>
-        <div class="settings-group danger-zone">
-          <h3>Danger Zone</h3>
-          <p>Clear all locally stored profile data. This action cannot be undone.</p>
-          <button type="button" class="btn btn-danger" id="clear-all-data-btn">Clear All Data</button>
-        </div>
-      </section>
-    </main>
-  </div>
+        </section>
 
-  <!-- SCRIPTS MUST BE LOADED IN THIS EXACT ORDER -->
-  <script src="../services/storage.js"></script>
-  <script src="../services/profile-manager.js"></script>
-  <script src="../services/document-manager.js"></script>
-  <script src="options.js"></script>
-</body>
+        <section id="tab-skills" class="tab-content">
+          <h1>Skills</h1>
+          <div class="form-group">
+            <label for="new-skill">Add a Skill</label>
+            <div class="skill-input-group">
+              <input
+                type="text"
+                id="new-skill"
+                placeholder="e.g., JavaScript, React, C#"
+              />
+              <button type="button" class="btn btn-primary" id="add-skill-btn">
+                Add
+              </button>
+            </div>
+          </div>
+          <div id="skills-list" class="skills-container"></div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-primary" id="save-skills-btn">
+              Save Skills
+            </button>
+          </div>
+        </section>
+
+        <section id="tab-additional" class="tab-content">
+          <h1>Additional Information</h1>
+          <form id="form-additional" class="profile-form">
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label for="summary">Professional Summary</label
+                ><textarea id="summary" name="summary" rows="4"></textarea>
+              </div>
+              <div class="form-group full-width">
+                <label for="objective">Career Objective</label
+                ><textarea id="objective" name="objective" rows="3"></textarea>
+              </div>
+              <div class="form-group full-width">
+                <label for="coverLetter">Cover Letter Template</label
+                ><textarea
+                  id="coverLetter"
+                  name="coverLetter"
+                  rows="6"
+                ></textarea>
+              </div>
+              <div class="form-group">
+                <label for="workAuthorization">Work Authorization</label
+                ><input
+                  type="text"
+                  id="workAuthorization"
+                  name="workAuthorization"
+                  placeholder="e.g., Citizen, H1B"
+                />
+              </div>
+              <div class="form-group">
+                <label for="noticePeriodDetails">Notice Period Details</label
+                ><input
+                  type="text"
+                  id="noticePeriodDetails"
+                  name="noticePeriodDetails"
+                />
+              </div>
+              <div class="form-group checkbox-group">
+                <input
+                  type="checkbox"
+                  id="sponsorshipRequired"
+                  name="sponsorshipRequired"
+                /><label for="sponsorshipRequired">Require Sponsorship</label>
+              </div>
+              <div class="form-group checkbox-group">
+                <input
+                  type="checkbox"
+                  id="willingToTravel"
+                  name="willingToTravel"
+                /><label for="willingToTravel">Willing to Travel</label>
+              </div>
+              <div class="form-group full-width">
+                <label for="notes">Additional Application Notes</label
+                ><textarea id="notes" name="notes" rows="3"></textarea>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button
+                type="button"
+                class="btn btn-secondary reset-section-btn"
+                data-section="additional"
+              >
+                Reset
+              </button>
+              <button type="submit" class="btn btn-primary">
+                Save Additional Info
+              </button>
+            </div>
+            <div
+              class="form-group checkbox-group"
+              style="
+                border-top: 1px solid var(--border-color);
+                padding-top: 16px;
+                margin-top: 8px;
+              "
+            >
+              <input
+                type="checkbox"
+                id="consentToProcessing"
+                name="consentToProcessing"
+              />
+              <label for="consentToProcessing"
+                >Auto-check "I consent to processing of personal data"
+                checkboxes</label
+              >
+            </div>
+          </form>
+        </section>
+
+        <section id="tab-documents" class="tab-content">
+          <h1>Documents</h1>
+          <p class="text-muted">
+            Store your resumes and cover letters locally. Files never leave your
+            browser.
+          </p>
+
+          <div class="document-upload-box">
+            <h3>Upload New Document</h3>
+            <form id="form-document-upload" class="profile-form">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="doc-type">Document Type</label>
+                  <select id="doc-type" name="type" required>
+                    <option value="resume">Resume / CV</option>
+                    <option value="cover_letter">Cover Letter</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="doc-file">File (PDF or DOCX, Max 5MB)</label>
+                  <input
+                    type="file"
+                    id="doc-file"
+                    name="file"
+                    accept=".pdf,.doc,.docx"
+                    required
+                  />
+                </div>
+                <div class="form-group full-width">
+                  <label for="doc-description">Description (Optional)</label>
+                  <input
+                    type="text"
+                    id="doc-description"
+                    name="description"
+                    placeholder="e.g., Senior Frontend Role - 2023"
+                  />
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                  Upload Document
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <h3 style="margin-top: 30px">Stored Documents</h3>
+          <div id="documents-list" class="documents-container">
+            <p class="text-muted">No documents stored yet.</p>
+          </div>
+        </section>
+
+        <section id="tab-settings" class="tab-content">
+          <h1>Settings</h1>
+          <div class="settings-group">
+            <h3>Data Management</h3>
+            <p>
+              Export your profile to a JSON file or import from an existing
+              backup.
+            </p>
+            <div class="form-actions">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                id="export-profile-btn"
+              >
+                Export Profile (JSON)
+              </button>
+              <label class="btn btn-secondary file-upload-label"
+                >Import Profile (JSON)<input
+                  type="file"
+                  id="import-profile-file"
+                  accept=".json"
+                  hidden
+              /></label>
+            </div>
+          </div>
+          <div class="settings-group danger-zone">
+            <h3>Danger Zone</h3>
+            <p>
+              Clear all locally stored profile data. This action cannot be
+              undone.
+            </p>
+            <button
+              type="button"
+              class="btn btn-danger"
+              id="clear-all-data-btn"
+            >
+              Clear All Data
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- SCRIPTS MUST BE LOADED IN THIS EXACT ORDER -->
+    <script src="../services/storage.js"></script>
+    <script src="../services/profile-manager.js"></script>
+    <script src="../services/document-manager.js"></script>
+    <script src="options.js"></script>
+  </body>
 </html>

@@ -1,11 +1,17 @@
 const ProfileManager = {
   defaultProfile: {
-    personal: { firstName: "", middleName: "", lastName: "", fullName: "", email: "", phone: "", alternatePhone: "", dob: "", gender: "", nationality: "", currentLocation: "", linkedin: "", github: "", portfolio: "" },
-    address: { line1: "", line2: "", city: "", state: "", country: "", zip: "" },
+    personal: { 
+      firstName: "", middleName: "", lastName: "", fullName: "", email: "", phone: "", alternatePhone: "", dob: "", gender: "", nationality: "", currentLocation: "", linkedin: "", github: "", portfolio: "",
+      portalPassword: "" // NEW: For job portal account creation
+    },
+    address: { line1: "", line2: "", line3: "", city: "", state: "", country: "", zip: "" },
     professional: { currentJobTitle: "", currentCompany: "", totalExperience: "", relevantExperience: "", employmentStatus: "", employmentStartDate: "", noticePeriod: "", availabilityToJoin: "", currentSalary: "", expectedSalary: "", preferredEmploymentType: "", preferredWorkLocation: "", willingToRelocate: false, willingToWorkRemotely: false },
     education: [],
     skills: [],
-    additional: { summary: "", coverLetter: "", objective: "", noticePeriodDetails: "", workAuthorization: "", sponsorshipRequired: false, willingToTravel: false, notes: "" }
+    additional: { 
+      summary: "", coverLetter: "", objective: "", noticePeriodDetails: "", workAuthorization: "", sponsorshipRequired: false, willingToTravel: false, notes: "",
+      consentToProcessing: true // NEW: Defaults to true for job application consents
+    }
   },
 
   async getProfile() {
