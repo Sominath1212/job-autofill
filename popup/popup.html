@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Autofill</title>
+  <link rel="stylesheet" href="../styles/variables.css">
+  <link rel="stylesheet" href="../styles/common.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <header class="popup-header">
+      <h1>Job Autofill</h1>
+      <div class="completion-badge" id="popup-completion">0%</div>
+    </header>
+    
+    <div class="popup-actions">
+      <button id="btn-dashboard" class="action-btn"><span class="icon">⚙️</span><span>Open Dashboard</span></button>
+      <button id="btn-detect" class="action-btn primary"><span class="icon">🔍</span><span>Detect Fields</span></button>
+    </div>
+
+    <div id="detection-results" class="detection-results hidden">
+      <div class="results-header">
+        <h3>Detected Fields: <span id="detected-count">0</span></h3>
+        <button id="btn-autofill" class="btn-sm btn-primary">Autofill All</button>
+      </div>
+      <div id="fields-list" class="fields-list">
+        <!-- Fields will be injected here -->
+      </div>
+    </div>
+
+    <div id="popup-status" class="status-message hidden"></div>
+    
+    <footer class="popup-footer">
+      <p>Phase 3: Field Detection Active</p>
+    </footer>
+  </div>
+ <script src="../services/storage.js"></script>
+  <script src="../services/profile-manager.js"></script>
+  <script src="../services/document-manager.js"></script>
+  <script src="../services/field-matching.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
